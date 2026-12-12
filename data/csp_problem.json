@@ -1,0 +1,23 @@
+{
+  "comment": "CSP Scheduling problem definition combining diagram constraints and design extensions",
+  "variables": ["G1", "G2", "G3", "G4", "G5", "G6"],
+  "default_resource_type": "computer_lab",
+  "inequality_constraints": [
+    {"var1": "G1", "var2": "G2", "label": "Different slot (Triangle 1)", "source": "[PDF-DIAGRAM]"},
+    {"var1": "G1", "var2": "G4", "label": "Different slot (Triangle 1)", "source": "[PDF-DIAGRAM]"},
+    {"var1": "G2", "var2": "G4", "label": "Different slot (Triangle 1)", "source": "[PDF-DIAGRAM]"},
+    {"var1": "G3", "var2": "G5", "label": "Different slot (Triangle 2)", "source": "[PDF-DIAGRAM]"},
+    {"var1": "G3", "var2": "G6", "label": "Different slot (Triangle 2)", "source": "[PDF-DIAGRAM]"},
+    {"var1": "G5", "var2": "G6", "label": "Different slot (Triangle 2)", "source": "[PDF-DIAGRAM]"},
+    {"var1": "G1", "var2": "G3", "label": "Examiner clash (different slot)", "source": "[PDF-DIAGRAM]"},
+    {"var1": "G2", "var2": "G5", "label": "Supervisor clash (different slot)", "source": "[PDF-DIAGRAM]"}
+  ],
+  "precedence_constraints": [
+    {"earlier": "G4", "later": "G3", "label": "Precedence (G4 < G3)", "source": "[PDF-DIAGRAM]"}
+  ],
+  "unary_unavailable_slots": {
+    "G2": ["T1"]
+  },
+  "room_exclusivity": true,
+  "room_exclusivity_source": "[DESIGN DECISION]"
+}

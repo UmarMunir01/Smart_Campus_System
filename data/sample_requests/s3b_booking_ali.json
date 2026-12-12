@@ -1,0 +1,8 @@
+{
+  "request_id": "REQ-S3B",
+  "user_id": "Ali",
+  "role": "student",
+  "request_type": "Booking_or_Scheduling",
+  "resource_id": "Lab1",
+  "group_id": "G3"
+}

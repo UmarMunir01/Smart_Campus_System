@@ -1,0 +1,13 @@
+{
+  "request_id": "REQ-INV-9",
+  "user_id": "DrKhan",
+  "role": "instructor",
+  "request_type": "Full_Service_Request",
+  "resource_id": "Lab1",
+  "group_id": "G3",
+  "severity": 3,
+  "time_sensitivity": 3,
+  "crowd_level": 3,
+  "origin": "Main_Gate",
+  "destination": "AI_Lab"
+}

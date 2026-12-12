@@ -1,0 +1,12 @@
+{
+  "request_id": "REQ-S5B",
+  "user_id": "Ali",
+  "role": "student",
+  "request_type": "Full_Service_Request",
+  "resource_id": "Lab1",
+  "group_id": "G3",
+  "severity": 3,
+  "time_sensitivity": 3,
+  "crowd_level": 3,
+  "origin": "Main_Gate"
+}

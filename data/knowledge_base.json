@@ -1,0 +1,108 @@
+{
+  "predicates": {
+    "Teaches": {"arity": 2, "source": "[PDF-DIAGRAM]"},
+    "Enrolled": {"arity": 2, "source": "[PDF-DIAGRAM]"},
+    "Student": {"arity": 1, "source": "[PDF-DIAGRAM]"},
+    "Completed": {"arity": 2, "source": "[PDF-DIAGRAM]"},
+    "Instructor": {"arity": 2, "source": "[PDF-DIAGRAM]"},
+    "UsesLab": {"arity": 2, "source": "[PDF-DIAGRAM]"},
+    "Eligible": {"arity": 2, "source": "[PDF-DIAGRAM]"},
+    "Staff": {"arity": 1, "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]"},
+    "CourseLab": {"arity": 2, "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]"},
+    "StaffBookable": {"arity": 1, "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]"},
+    "RegisteredUser": {"arity": 1, "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]"},
+    "MayRequestUrgentService": {"arity": 1, "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]"},
+    "CanBook": {"arity": 2, "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]"}
+  },
+  "facts": [
+    {"predicate": "Teaches", "args": ["DrKhan", "AI"], "source": "[PDF-DIAGRAM]"},
+    {"predicate": "Enrolled", "args": ["Ali", "AI"], "source": "[PDF-DIAGRAM]"},
+    {"predicate": "Student", "args": ["Sara"], "source": "[PDF-DIAGRAM]"},
+    {"predicate": "Student", "args": ["Ali"], "source": "[PDF-DIAGRAM]"},
+    {"predicate": "Completed", "args": ["Ali", "ProgrammingFundamentals"], "source": "[PDF-DIAGRAM]"},
+    {"predicate": "Staff", "args": ["Hina"], "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]"},
+    {"predicate": "CourseLab", "args": ["AI", "Lab1"], "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]"},
+    {"predicate": "StaffBookable", "args": ["SeminarSpace1"], "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]"}
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "head": {"predicate": "Eligible", "args": ["?x", "AI"]},
+      "body": [
+        {"predicate": "Student", "args": ["?x"]},
+        {"predicate": "Completed", "args": ["?x", "ProgrammingFundamentals"]}
+      ],
+      "source": "[PDF-DIAGRAM]",
+      "description": "Student(x) AND Completed(x, ProgrammingFundamentals) => Eligible(x, AI)"
+    },
+    {
+      "id": "R2",
+      "head": {"predicate": "Instructor", "args": ["?x", "AI"]},
+      "body": [{"predicate": "Teaches", "args": ["?x", "AI"]}],
+      "source": "[PDF-DIAGRAM]",
+      "description": "Teaches(x, AI) => Instructor(x, AI)"
+    },
+    {
+      "id": "R3",
+      "head": {"predicate": "UsesLab", "args": ["?x", "Lab1"]},
+      "body": [{"predicate": "Enrolled", "args": ["?x", "AI"]}],
+      "source": "[PDF-DIAGRAM]",
+      "description": "Enrolled(x, AI) => UsesLab(x, Lab1)"
+    },
+    {
+      "id": "R4",
+      "head": {"predicate": "UsesLab", "args": ["?x", "Lab1"]},
+      "body": [{"predicate": "Instructor", "args": ["?x", "AI"]}],
+      "source": "[PDF-DIAGRAM]",
+      "description": "Instructor(x, AI) => UsesLab(x, Lab1)"
+    },
+    {
+      "id": "E1",
+      "head": {"predicate": "RegisteredUser", "args": ["?x"]},
+      "body": [{"predicate": "Student", "args": ["?x"]}],
+      "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]",
+      "description": "Student(x) => RegisteredUser(x)"
+    },
+    {
+      "id": "E2",
+      "head": {"predicate": "RegisteredUser", "args": ["?x"]},
+      "body": [{"predicate": "Instructor", "args": ["?x", "?c"]}],
+      "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]",
+      "description": "Instructor(x, c) => RegisteredUser(x)"
+    },
+    {
+      "id": "E3",
+      "head": {"predicate": "RegisteredUser", "args": ["?x"]},
+      "body": [{"predicate": "Staff", "args": ["?x"]}],
+      "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]",
+      "description": "Staff(x) => RegisteredUser(x)"
+    },
+    {
+      "id": "E4",
+      "head": {"predicate": "MayRequestUrgentService", "args": ["?x"]},
+      "body": [{"predicate": "RegisteredUser", "args": ["?x"]}],
+      "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]",
+      "description": "RegisteredUser(x) => MayRequestUrgentService(x)"
+    },
+    {
+      "id": "B1",
+      "head": {"predicate": "CanBook", "args": ["?x", "?l"]},
+      "body": [
+        {"predicate": "Instructor", "args": ["?x", "?c"]},
+        {"predicate": "CourseLab", "args": ["?c", "?l"]}
+      ],
+      "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]",
+      "description": "Instructor(x, c) AND CourseLab(c, l) => CanBook(x, l)"
+    },
+    {
+      "id": "B2",
+      "head": {"predicate": "CanBook", "args": ["?x", "?r"]},
+      "body": [
+        {"predicate": "Staff", "args": ["?x"]},
+        {"predicate": "StaffBookable", "args": ["?r"]}
+      ],
+      "source": "[DESIGN EXTENSION - not in the professor's FOL diagram]",
+      "description": "Staff(x) AND StaffBookable(r) => CanBook(x, r)"
+    }
+  ]
+}

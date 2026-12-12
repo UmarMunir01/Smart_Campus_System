@@ -1,0 +1,85 @@
+{
+  "comment": "Catalog of requested resources, physical rooms, and time slots [DESIGN DECISION]",
+  "resources": {
+    "Lab1": {
+      "resource_id": "Lab1",
+      "resource_type": "computer_lab",
+      "home_location": "AI_Lab",
+      "description": "Artificial Intelligence Computer Laboratory 1"
+    },
+    "SeminarSpace1": {
+      "resource_id": "SeminarSpace1",
+      "resource_type": "seminar_space",
+      "home_location": "Seminar_Room",
+      "description": "Main Academic Seminar Presentation Hall"
+    },
+    "MedicalSupport1": {
+      "resource_id": "MedicalSupport1",
+      "resource_type": "medical_support",
+      "home_location": "Medical_Center",
+      "description": "Campus Medical Emergency & Support Unit"
+    },
+    "SecuritySupport1": {
+      "resource_id": "SecuritySupport1",
+      "resource_type": "security_support",
+      "home_location": "Main_Gate",
+      "description": "Campus Security Dispatch & Response Unit"
+    },
+    "FacilitiesSupport1": {
+      "resource_id": "FacilitiesSupport1",
+      "resource_type": "facilities_support",
+      "home_location": "Admin_Block",
+      "description": "Campus Facilities & Maintenance Support Unit"
+    }
+  },
+  "rooms": {
+    "AI_Lab_Room_1": {
+      "room_id": "AI_Lab_Room_1",
+      "location": "AI_Lab",
+      "supported_resource_types": ["computer_lab"],
+      "capacity": 40
+    },
+    "AI_Lab_Room_2": {
+      "room_id": "AI_Lab_Room_2",
+      "location": "AI_Lab",
+      "supported_resource_types": ["computer_lab"],
+      "capacity": 40
+    },
+    "Science_Lab_1": {
+      "room_id": "Science_Lab_1",
+      "location": "Science_Block",
+      "supported_resource_types": ["computer_lab"],
+      "capacity": 35
+    },
+    "Seminar_Room_1": {
+      "room_id": "Seminar_Room_1",
+      "location": "Seminar_Room",
+      "supported_resource_types": ["seminar_space"],
+      "capacity": 100
+    },
+    "Medical_Room_1": {
+      "room_id": "Medical_Room_1",
+      "location": "Medical_Center",
+      "supported_resource_types": ["medical_support"],
+      "capacity": 10
+    },
+    "Security_Desk_1": {
+      "room_id": "Security_Desk_1",
+      "location": "Main_Gate",
+      "supported_resource_types": ["security_support"],
+      "capacity": 5
+    },
+    "Facilities_Desk_1": {
+      "room_id": "Facilities_Desk_1",
+      "location": "Admin_Block",
+      "supported_resource_types": ["facilities_support"],
+      "capacity": 10
+    }
+  },
+  "slots": {
+    "T1": {"slot_id": "T1", "order": 1, "label": "09:00-10:00"},
+    "T2": {"slot_id": "T2", "order": 2, "label": "10:00-11:00"},
+    "T3": {"slot_id": "T3", "order": 3, "label": "11:00-12:00"},
+    "T4": {"slot_id": "T4", "order": 4, "label": "12:00-13:00"}
+  }
+}

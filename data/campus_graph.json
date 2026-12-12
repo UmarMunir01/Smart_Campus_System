@@ -1,0 +1,40 @@
+{
+  "comment": "Campus graph nodes and edges for AL2002 AI Lab Fall 2026",
+  "source_note": "Nodes and edges from the numbered campus graph diagram in assignment brief",
+  "nodes": {
+    "Main_Gate": {"x": 0, "y": 4, "source_confidence": "HIGH"},
+    "Parking": {"x": 2, "y": 4, "source_confidence": "HIGH"},
+    "Admin_Block": {"x": 3, "y": 5, "source_confidence": "HIGH"},
+    "Student_Services": {"x": 6, "y": 5, "source_confidence": "HIGH"},
+    "Exam_Hall": {"x": 8, "y": 5, "source_confidence": "HIGH"},
+    "Seminar_Room": {"x": 10, "y": 4, "source_confidence": "HIGH"},
+    "Library": {"x": 6, "y": 2, "source_confidence": "HIGH"},
+    "AI_Lab": {"x": 9, "y": 2, "source_confidence": "HIGH"},
+    "Bus_Stop": {"x": 0, "y": 1, "source_confidence": "HIGH"},
+    "Medical_Center": {"x": 1, "y": 1, "source_confidence": "HIGH"},
+    "Cafeteria": {"x": 4, "y": 1, "source_confidence": "HIGH"},
+    "Science_Block": {"x": 7, "y": 1, "source_confidence": "HIGH"},
+    "Hostel": {"x": 2, "y": 0, "source_confidence": "HIGH"}
+  },
+  "edges": [
+    {"u": "Admin_Block", "v": "Student_Services", "weight": 1, "source_confidence": "HIGH"},
+    {"u": "Admin_Block", "v": "Main_Gate", "weight": 4, "source_confidence": "HIGH"},
+    {"u": "Admin_Block", "v": "Exam_Hall", "weight": 2, "source_confidence": "LOW-MEDIUM"},
+    {"u": "Student_Services", "v": "Library", "weight": 2, "source_confidence": "HIGH"},
+    {"u": "Exam_Hall", "v": "Seminar_Room", "weight": 1, "source_confidence": "HIGH"},
+    {"u": "Exam_Hall", "v": "Science_Block", "weight": 3, "source_confidence": "HIGH"},
+    {"u": "Seminar_Room", "v": "Science_Block", "weight": 2, "source_confidence": "HIGH"},
+    {"u": "Library", "v": "AI_Lab", "weight": 3, "source_confidence": "HIGH"},
+    {"u": "Library", "v": "Cafeteria", "weight": 2, "source_confidence": "LOW-MEDIUM"},
+    {"u": "Cafeteria", "v": "Science_Block", "weight": 3, "source_confidence": "HIGH"},
+    {"u": "AI_Lab", "v": "Science_Block", "weight": 1, "source_confidence": "HIGH"},
+    {"u": "Parking", "v": "Science_Block", "weight": 3, "source_confidence": "LOW-MEDIUM"},
+    {"u": "Main_Gate", "v": "Parking", "weight": 2, "source_confidence": "HIGH"},
+    {"u": "Main_Gate", "v": "Bus_Stop", "weight": 1, "source_confidence": "HIGH"},
+    {"u": "Parking", "v": "Bus_Stop", "weight": 2, "source_confidence": "HIGH"},
+    {"u": "Bus_Stop", "v": "Medical_Center", "weight": 2, "source_confidence": "HIGH"},
+    {"u": "Medical_Center", "v": "Hostel", "weight": 3, "source_confidence": "LOW-MEDIUM"},
+    {"u": "Hostel", "v": "Cafeteria", "weight": 2, "source_confidence": "HIGH"},
+    {"u": "Main_Gate", "v": "Hostel", "weight": 5, "source_confidence": "LOW-MEDIUM"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "request_id": "REQ-S3D",
+  "user_id": "Sara",
+  "role": "instructor",
+  "request_type": "Booking_or_Scheduling",
+  "resource_id": "Lab1",
+  "group_id": "G3"
+}

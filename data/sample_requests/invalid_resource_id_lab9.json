@@ -1,0 +1,8 @@
+{
+  "request_id": "REQ-INV-6",
+  "user_id": "DrKhan",
+  "role": "instructor",
+  "request_type": "Booking_or_Scheduling",
+  "resource_id": "Lab9",
+  "group_id": "G3"
+}

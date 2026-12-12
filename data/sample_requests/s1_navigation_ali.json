@@ -1,0 +1,9 @@
+{
+  "request_id": "REQ-S1",
+  "user_id": "Ali",
+  "role": "student",
+  "request_type": "Navigation_Only",
+  "origin": "Main_Gate",
+  "destination": "AI_Lab",
+  "route_mode": "fewest_stops"
+}

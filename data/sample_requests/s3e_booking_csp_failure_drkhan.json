@@ -1,0 +1,9 @@
+{
+  "request_id": "REQ-S3E",
+  "user_id": "DrKhan",
+  "role": "instructor",
+  "request_type": "Booking_or_Scheduling",
+  "resource_id": "Lab1",
+  "group_id": "G3",
+  "preferred_slot": "T1"
+}

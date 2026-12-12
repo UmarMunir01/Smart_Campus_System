@@ -1,0 +1,11 @@
+{
+  "request_id": "REQ-S4B",
+  "user_id": "Zed",
+  "role": "student",
+  "request_type": "Urgent_Service_Request",
+  "service_type": "medical",
+  "severity": 4,
+  "time_sensitivity": 4,
+  "crowd_level": 3,
+  "origin": "Hostel"
+}

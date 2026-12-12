@@ -1,0 +1,107 @@
+{
+  "REQ-S1": {
+    "scenario_name": "S1 Navigation Ali (Fewest stops)",
+    "expected_status": "completed",
+    "expected_modules_executed": ["Preprocessing", "Search", "Response"],
+    "expected_modules_skipped": ["ANN", "Logic", "CSP"],
+    "notes": "BFS computes shortest path in 3 hops"
+  },
+  "REQ-S2A": {
+    "scenario_name": "S2a Eligibility Ali AI",
+    "expected_status": "completed",
+    "expected_modules_executed": ["Preprocessing", "Logic", "Response"],
+    "expected_modules_skipped": ["ANN", "CSP", "Search"],
+    "notes": "Approved via R1"
+  },
+  "REQ-S2B": {
+    "scenario_name": "S2b Eligibility Sara AI",
+    "expected_status": "completed",
+    "expected_modules_executed": ["Preprocessing", "Logic", "Response"],
+    "expected_modules_skipped": ["ANN", "CSP", "Search"],
+    "notes": "Ineligible query completes with negative answer: missing prerequisite Completed(Sara, ProgrammingFundamentals)"
+  },
+  "REQ-S2C": {
+    "scenario_name": "S2c Eligibility Denied Unknown User Zed",
+    "expected_status": "denied",
+    "expected_modules_executed": ["Preprocessing", "Logic", "Response"],
+    "expected_modules_skipped": ["ANN", "CSP", "Search"],
+    "notes": "Denied at Logic: Unknown user Zed"
+  },
+  "REQ-S2D": {
+    "scenario_name": "S2d Eligibility Denied Role Mismatch Sara",
+    "expected_status": "denied",
+    "expected_modules_executed": ["Preprocessing", "Logic", "Response"],
+    "expected_modules_skipped": ["ANN", "CSP", "Search"],
+    "notes": "Denied at Logic: Role mismatch (Sara claimed instructor, KB has Student)"
+  },
+  "REQ-S3A": {
+    "scenario_name": "S3a Booking Approved DrKhan Lab1 G3",
+    "expected_status": "completed",
+    "expected_modules_executed": ["Preprocessing", "Logic", "CSP", "Response"],
+    "expected_modules_skipped": ["ANN", "Search"],
+    "notes": "Logic approves via B1; CSP allocates T2 to G3 and T1 to G4"
+  },
+  "REQ-S3B": {
+    "scenario_name": "S3b Booking Denied Ali Lab1 G3",
+    "expected_status": "denied",
+    "expected_modules_executed": ["Preprocessing", "Logic", "Response"],
+    "expected_modules_skipped": ["ANN", "CSP", "Search"],
+    "notes": "UsesLab(Ali, Lab1) holds but CanBook does not; CSP skipped"
+  },
+  "REQ-S3C": {
+    "scenario_name": "S3c Booking by Staff Hina SeminarSpace1 G5",
+    "expected_status": "completed",
+    "expected_modules_executed": ["Preprocessing", "Logic", "CSP", "Response"],
+    "expected_modules_skipped": ["ANN", "Search"],
+    "notes": "Logic approves via B2; CSP allocates Seminar_Room_1"
+  },
+  "REQ-S3D": {
+    "scenario_name": "S3d Booking Denied Role Mismatch Sara",
+    "expected_status": "denied",
+    "expected_modules_executed": ["Preprocessing", "Logic", "Response"],
+    "expected_modules_skipped": ["ANN", "CSP", "Search"],
+    "notes": "Denied: Sara is not an Instructor in the KB"
+  },
+  "REQ-S3E": {
+    "scenario_name": "S3e CSP Failure DrKhan Lab1 G3 Preferred Slot T1",
+    "expected_status": "failed",
+    "expected_modules_executed": ["Preprocessing", "Logic", "CSP", "Response"],
+    "expected_modules_skipped": ["ANN", "Search"],
+    "notes": "Logic approves, but CSP fails because G4 < G3 cannot be satisfied if G3 is in T1"
+  },
+  "REQ-S3F": {
+    "scenario_name": "S3f Booking with Optional Route Guidance DrKhan Lab1 G3",
+    "expected_status": "completed",
+    "expected_modules_executed": ["Preprocessing", "Logic", "CSP", "Search", "Response"],
+    "expected_modules_skipped": ["ANN"],
+    "notes": "Logic approves; CSP allocates room; route_guidance=true triggers Search from Main_Gate to allocated room location"
+  },
+  "REQ-S4": {
+    "scenario_name": "S4 Urgent Ali Medical",
+    "expected_status": "completed",
+    "expected_modules_executed": ["Preprocessing", "ANN", "Logic", "CSP", "Search", "Response"],
+    "expected_modules_skipped": [],
+    "notes": "ANN predicts priority; Logic validates MayRequestUrgentService via E1 and E4; CSP allocates U1 (Medical_Room_1 at Medical_Center); Search routes Hostel to Medical_Center (cost 3)"
+  },
+  "REQ-S4B": {
+    "scenario_name": "S4b Urgent Denied Unknown User Zed",
+    "expected_status": "denied",
+    "expected_modules_executed": ["Preprocessing", "ANN", "Logic", "Response"],
+    "expected_modules_skipped": ["CSP", "Search"],
+    "notes": "ANN priority shown as informational; Logic denies because Zed is not in KB; CSP and Search skipped"
+  },
+  "REQ-S5": {
+    "scenario_name": "S5 Full Service DrKhan Lab1 G3",
+    "expected_status": "completed",
+    "expected_modules_executed": ["Preprocessing", "ANN", "Logic", "CSP", "Search", "Response"],
+    "expected_modules_skipped": [],
+    "notes": "All modules run; Search targets the allocated room location"
+  },
+  "REQ-S5B": {
+    "scenario_name": "S5b Full Service Denied Ali Lab1 G3",
+    "expected_status": "denied",
+    "expected_modules_executed": ["Preprocessing", "ANN", "Logic", "Response"],
+    "expected_modules_skipped": ["CSP", "Search"],
+    "notes": "Logic denies booking; CSP and Search skipped; priority shown as informational"
+  }
+}

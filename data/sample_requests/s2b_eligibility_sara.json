@@ -1,0 +1,7 @@
+{
+  "request_id": "REQ-S2B",
+  "user_id": "Sara",
+  "role": "student",
+  "request_type": "Eligibility_Check",
+  "course_id": "AI"
+}

@@ -1,0 +1,8 @@
+{
+  "request_id": "REQ-S3C",
+  "user_id": "Hina",
+  "role": "staff",
+  "request_type": "Booking_or_Scheduling",
+  "resource_id": "SeminarSpace1",
+  "group_id": "G5"
+}

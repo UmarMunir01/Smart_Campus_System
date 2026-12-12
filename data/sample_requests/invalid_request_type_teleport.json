@@ -1,0 +1,8 @@
+{
+  "request_id": "REQ-INV-5",
+  "user_id": "Ali",
+  "role": "student",
+  "request_type": "Teleport",
+  "origin": "Main_Gate",
+  "destination": "AI_Lab"
+}

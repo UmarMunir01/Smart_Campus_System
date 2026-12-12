@@ -1,0 +1,19 @@
+﻿# Python environments & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime outputs & packaging
+logs/
+
+# Docs, reports, screenshots & helper scripts
+docs/
+screenshots/
+tools/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
